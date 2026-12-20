@@ -1,0 +1,16 @@
+import {createStudio} from './models.js';
+import {rasterize} from './software.js';
+import {writeFileSync} from 'node:fs';
+const {items,scene}=createStudio();
+items.forEach(o=>o.visible=false);
+const [,mirror,probe,plus,,orb,,small]=items;
+for(let o of [mirror,probe,plus,orb,small])o.visible=true;
+mirror.position.set(-.06,-1.69,-.18);
+mirror.rotation.set(-.08,.015,.56,'ZXY');mirror.scale.setScalar(1.32);
+probe.position.set(.54,-1.59,.1);probe.rotation.set(.04,-.63,-.439,'ZXY');probe.scale.setScalar(1.18);
+plus.position.set(1.85,-.26,.1);plus.rotation.set(.3,-.31,-.32);plus.scale.setScalar(.84);
+orb.position.set(.4,.64,.1);small.position.set(-1.8,-.89,.2);
+scene.updateMatrixWorld(true);
+const w=1600,h=960,pixels=new Uint8ClampedArray(w*h*4),depth=new Float32Array(w*h);
+rasterize(scene,w,h,pixels,depth,5.1,3.06,0,.15);
+writeFileSync(process.argv[2],pixels);

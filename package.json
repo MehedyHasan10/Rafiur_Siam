@@ -1,0 +1,20 @@
+{
+  "name": "rafiur-dental-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "One-page dental portfolio with an interactive Three.js illustration",
+  "scripts": {
+    "styles": "tailwindcss -i src/style.css -o dist/assets/style.css --minify",
+    "scene": "esbuild src/scene.js --bundle --minify --legal-comments=linked --target=es2020 --outfile=dist/assets/scene.js",
+    "build": "npm run styles && npm run scene"
+  },
+  "dependencies": {
+    "three": "0.180.0",
+    "@fontsource-variable/manrope": "^5.2.5",
+    "@fontsource-variable/dm-sans": "^5.2.5"
+  },
+  "devDependencies": {
+    "tailwindcss": "3.4.17",
+    "esbuild": "0.25.11"
+  }
+}
